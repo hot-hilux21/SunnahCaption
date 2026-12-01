@@ -4,6 +4,7 @@ import type {
 	HadithProvider,
 	HadithQuery
 } from '$lib/types/hadith';
+import { getHadithLanguage } from '$lib/services/hadith/hadithLocale';
 
 interface FawazEditionEntry {
 	name: string;
@@ -92,7 +93,7 @@ export class FawazHadithApiProvider implements HadithProvider {
 			return this.collectionsCache;
 		}
 
-		const normalizedLanguage = language.trim().toLowerCase();
+		const normalizedLanguage = getHadithLanguage(language).toLowerCase();
 		return this.collectionsCache.filter(
 			(collection) => collection.language.toLowerCase() === normalizedLanguage
 		);
