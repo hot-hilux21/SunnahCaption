@@ -29,19 +29,19 @@ jobs:
           - os: macos-latest
             target: aarch64-apple-darwin
             args: '--target aarch64-apple-darwin --bundles app,dmg'
-            assetNamePattern: 'QuranCaption.MacOS.ARM[ext]'
+            assetNamePattern: 'SunnahCaption.MacOS.ARM[ext]'
           - os: macos-15-intel
             target: x86_64-apple-darwin
             args: '--target x86_64-apple-darwin --bundles app,dmg'
-            assetNamePattern: 'QuranCaption.MacOS.Intel[ext]'
+            assetNamePattern: 'SunnahCaption.MacOS.Intel[ext]'
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             args: '--bundles nsis'
-            assetNamePattern: 'QuranCaption.Windows[ext]'
+            assetNamePattern: 'SunnahCaption.Windows[ext]'
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             args: '--bundles appimage,deb'
-            assetNamePattern: 'QuranCaption.Linux[ext]'
+            assetNamePattern: 'SunnahCaption.Linux[ext]'
     runs-on: ${{ matrix.os }}
     permissions:
       contents: write
@@ -235,7 +235,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
         with:
           tagName: ${{ inputs.tag }}
-          releaseName: 'Quran Caption ${{ inputs.tag }}'
+          releaseName: 'SunnahCaption ${{ inputs.tag }}'
           releaseBody: 'See the changelog below for details.'
           releaseDraft: ${{ inputs.draft }}
           prerelease: ${{ inputs.prerelease }}

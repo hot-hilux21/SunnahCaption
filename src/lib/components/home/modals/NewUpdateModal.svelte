@@ -214,7 +214,7 @@
 
 	async function openManualDownloadPage() {
 		await openUrl(
-			`https://github.com/zonetecde/QuranCaption/releases/tag/QC-${update.latestVersion}`
+			`https://github.com/hot-hilux21/SunnahCaption/releases/tag/QC-${update.latestVersion}`
 		);
 	}
 

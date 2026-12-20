@@ -31,7 +31,7 @@ pub async fn check_qc_update(
     }
 
     let endpoint =
-        format!("https://github.com/zonetecde/QuranCaption/releases/download/{tag}/latest.json")
+        format!("https://github.com/hot-hilux21/SunnahCaption/releases/download/{tag}/latest.json")
             .parse()
             .map_err(|error| format!("Invalid updater endpoint: {error}"))?;
     let updater = webview

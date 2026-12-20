@@ -4028,8 +4028,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "qurancaption"
-version = "3.8.72"
+name = "sunnahcaption"
+version = "3.8.73"
 dependencies = [
  "base64 0.22.1",
  "bytes",
