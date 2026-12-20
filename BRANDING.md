@@ -1,9 +1,7 @@
-Quran Caption, its name, logo, visual identity, and branding are not licensed under the project’s
-open-source license.
+# Branding
 
-You may fork and modify the source code under the terms of the license, but you may not use the name
-“Quran Caption”, the Quran Caption logo, or any confusingly similar branding without explicit
-written permission.
+"Sunnah Caption" is the name for this independent fork.
 
-Forks or modified versions must clearly state that they are independent projects and are not
-affiliated with, endorsed by, or maintained by the original Quran Caption project.
+Quran Caption name, logo, and branding remain the property of the original Quran Caption project and are not licensed under this project's open-source license.
+
+This fork must clearly state it is independent and not affiliated with, endorsed by, or maintained by the original Quran Caption project.
