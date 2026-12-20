@@ -147,4 +147,3 @@ fn urlencoding(value: &str) -> String {
         })
         .collect()
 }
-PY
