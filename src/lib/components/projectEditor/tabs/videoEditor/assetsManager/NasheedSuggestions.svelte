@@ -58,4 +58,3 @@
 		{/each}
 	</div>
 </section>
-PY

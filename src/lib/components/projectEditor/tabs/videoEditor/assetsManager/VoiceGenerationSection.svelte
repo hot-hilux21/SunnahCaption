@@ -89,4 +89,3 @@
 		{isGenerating ? get(LL).common.generating() : get(LL).settings.generateVoice()}
 	</button>
 </section>
-PY
