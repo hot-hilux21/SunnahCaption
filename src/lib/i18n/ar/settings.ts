@@ -53,7 +53,7 @@ const settings = {
 	defaultYouTubeDescription: 'وصف الفيديو الافتراضي',
 	fileNamePlaceholders: 'العناصر النائبة المتاحة',
 	placeholderProjectName: 'اسم المشروع',
-	placeholderReciter: 'اسم القارئ',
+	placeholderReciter: 'اسم القارئ أو الراوي',
 	placeholderVerseRange: 'نطاق الآية المصدرة',
 	placeholderSurah: 'أسماء السور المفصولة بفواصل في التصدير',
 	placeholderSurahNumber: 'أرقام السور المفصولة بفواصل في التصدير',
@@ -166,7 +166,7 @@ const settings = {
 	organizingProjects: 'تنظيم المشاريع...',
 	organizeProjectFolders: 'تنظيم مجلدات المشروع',
 	aboutDescription:
-		'"تفسير القرآن" هو تطبيق سطح مكتب يحول التلاوات القرآنية إلى مقاطع فيديو مصحوبة بتعليقات جميلة. فهو يجمع بين معالجة الصوت والنص القرآني لإنشاء مقاطع فيديو مترجمة بجودة احترافية للمشاركة والتعلم والدعوة.',
+		'SunnahCaption هو تطبيق سطح مكتب يحول التلاوات القرآنية والروايات الحديثية إلى مقاطع فيديو مصحوبة بتعليقات جميلة. فهو يجمع بين معالجة الصوت والنص القرآني والحديثي لإنشاء مقاطع فيديو مترجمة بجودة احترافية للمشاركة والتعلم والدعوة.',
 	versionLabel: 'الإصدار {version}',
 	restartTutorial: 'إعادة تشغيل البرنامج التعليمي',
 	connected: 'متصل',

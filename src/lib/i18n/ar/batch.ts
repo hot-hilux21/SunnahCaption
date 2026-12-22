@@ -15,7 +15,7 @@ const batch = {
 	downloadCsvTemplate: 'تنزيل قالب CSV',
 	preview: 'معاينة',
 	project: 'مشروع',
-	reciter: 'القارئ',
+	reciter: 'القارئ / الراوي',
 	sourceType: 'نوع المصدر',
 	source: 'المصدر',
 	validationStatus: 'التحقق من الصحة',

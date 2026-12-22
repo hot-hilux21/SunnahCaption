@@ -483,9 +483,9 @@ const editor = {
 	playbackControls: 'ضوابط التشغيل',
 	firstVideoGuide: 'الفيديو الأول الخاص بك',
 	guideStep: 'الخطوة {current} من {total}',
-	guideMedia: 'أضف التلاوة وضع الوسائط الخاصة بك على الجدول الزمني.',
-	guideSubtitles: 'إنشاء ومحاذاة ترجمات القرآن الكريم مع التلاوة.',
-	guideTranslations: 'يمكنك بشكل اختياري إضافة ترجمة وتكييفها لكل مقطع مقروء.',
+	guideMedia: 'أضف التلاوة أو الرواية وضع الوسائط الخاصة بك على الجدول الزمني.',
+	guideSubtitles: 'إنشاء ومحاذاة ترجمات القرآن الكريم أو الحديث مع الصوت.',
+	guideTranslations: 'يمكنك بشكل اختياري إضافة ترجمة وتكييفها لكل مقطع مقروء أو مروي.',
 	guideStyle: 'اختر إعدادًا مسبقًا، ثم قم بتخصيص النتيجة المرئية إذا لزم الأمر.',
 	guideExport: 'تأكد من أن المشروع جاهز، ثم قم بتصدير الفيديو النهائي.',
 	optional: 'اختياري',
@@ -851,7 +851,7 @@ const editor = {
 	arrowsToSelectWords:
 		'استخدم <span class="font-mono bg-accent px-1 rounded-sm">↑</span> و<span class="font-mono bg-accent px-1 rounded-sm">↓</span> لتحديد الكلمات.',
 	enterToAddSubtitleWalkthrough:
-		'عند انتهاء القارئ من الآية، أو جزء من الآية، اضغط على <span class="font-mono bg-accent px-1 rounded-sm">enter</span> لإضافة ترجمة في الوقت الحالي مع الكلمات المختارة.',
+		'عند انتهاء القارئ أو الراوي من مقطع، اضغط على <span class="font-mono bg-accent px-1 rounded-sm">enter</span> لإضافة ترجمة في الوقت الحالي مع الكلمات المختارة.',
 	wordStylesDescription:
 		'التركيز اليدوي لكل كلمة على النص العربي والترجمات باستخدام مساعد الذكاء الاصطناعي المخصص للتصميم التلقائي الجريء.',
 	wordStyleEditing: 'تحرير نمط الكلمة',

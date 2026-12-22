@@ -54,7 +54,7 @@ const settings = {
 	defaultYouTubeDescription: 'Default video description',
 	fileNamePlaceholders: 'Available placeholders',
 	placeholderProjectName: 'Project name',
-	placeholderReciter: 'Reciter name',
+	placeholderReciter: 'Reciter or narrator name',
 	placeholderVerseRange: 'Exported verse range',
 	placeholderSurah: 'Comma-separated names of the surahs in the export',
 	placeholderSurahNumber: 'Comma-separated surah numbers in the export',
@@ -168,7 +168,7 @@ const settings = {
 	organizingProjects: 'Organizing Projects...',
 	organizeProjectFolders: 'Organize Project Folders',
 	aboutDescription:
-		'Sunnah Caption is a desktop application that transforms Quranic recitations into beautifully captioned videos. It combines audio processing with Quranic text to create professional-quality subtitled videos for sharing, learning, and dawah.',
+		'SunnahCaption is a desktop application that turns Quran recitations and Hadith narrations into beautifully captioned videos. It combines audio processing with Quranic and Hadith text to create professional-quality subtitled videos for sharing, learning, and dawah.',
 	versionLabel: 'Version {version}',
 	restartTutorial: 'Restart Tutorial',
 	connected: 'Connected',

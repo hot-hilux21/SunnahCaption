@@ -495,9 +495,9 @@ const editor = {
 	playbackControls: 'Playback Controls',
 	firstVideoGuide: 'Your first video',
 	guideStep: 'Step {current} of {total}',
-	guideMedia: 'Add the recitation and place your media on the timeline.',
-	guideSubtitles: 'Create and align the Quran subtitles with the recitation.',
-	guideTranslations: 'Optionally add and adapt a translation to each recited passage.',
+	guideMedia: 'Add the recitation or narration and place your media on the timeline.',
+	guideSubtitles: 'Create and align Quran or Hadith subtitles with the audio.',
+	guideTranslations: 'Optionally add and adapt a translation to each recited or narrated passage.',
 	guideStyle: 'Choose a preset, then customize the visual result if needed.',
 	guideExport: 'Check that the project is ready, then export the final video.',
 	optional: 'Optional',
@@ -862,7 +862,7 @@ const editor = {
 	arrowsToSelectWords:
 		'Use <span class="font-mono bg-accent px-1 rounded-sm">\u2191</span> and <span class="font-mono bg-accent px-1 rounded-sm">\u2193</span> to select words.',
 	enterToAddSubtitleWalkthrough:
-		'When the reciter finishes a verse, or a part of a verse, press <span class="font-mono bg-accent px-1 rounded-sm">enter</span> to add a subtitle at the current time with the selected words.',
+		'When the reciter or narrator finishes a passage, press <span class="font-mono bg-accent px-1 rounded-sm">enter</span> to add a subtitle at the current time with the selected words.',
 	wordStylesDescription:
 		'Manual per-word emphasis on arabic text and translations with a dedicated AI assistant modal for automatic bold styling.',
 	wordStyleEditing: 'Word Style Editing',
