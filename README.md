@@ -1,12 +1,10 @@
-# Sunnah Caption
+# SunnahCaption
 
-Independent fork of Quran Caption for making captioned Quran and Hadith videos.
+Hadith-first and Quran-compatible captioned video editor with AI subtitles, translations, and voice generation.
 
-## Status
+## Download
 
-- Fork: `hot-hilux21/SunnahCaption`
-- Branch: `feat/sunnahcaption-bootstrap`
-- Base upstream: `zonetecde/QuranCaption`
+[Windows x64 setup](https://github.com/hot-hilux21/SunnahCaption/releases/download/QC-3.8.73/SunnahCaption.Windows.exe)
 
 ## What it includes
 
@@ -14,12 +12,6 @@ Independent fork of Quran Caption for making captioned Quran and Hadith videos.
 - Hadith provider groundwork (`fawazahmed0/hadith-api`)
 - Voice generation (ElevenLabs + free Arabic fallback)
 - Curated nasheed/naat suggestion links (no bundled copyrighted audio)
-
-## Independent fork notice
-
-Sunnah Caption is an independent fork of Quran Caption. It is not affiliated with, endorsed by, or maintained by the original Quran Caption project.
-
-Quran Caption name, logo, and branding are not licensed under the project open-source license. This fork remains subject to the original CC BY-NC 4.0 license and attribution requirements.
 
 ## Development
 
@@ -35,7 +27,12 @@ npm run tauri dev
 Required binaries (`ffmpeg`, `ffprobe`, `yt-dlp`) go in `src-tauri/binaries/`.
 See [`src-tauri/binaries/README.md`](src-tauri/binaries/README.md).
 
-## License / attribution
+## Attribution
 
-- License: CC BY-NC 4.0 (see [LICENCE](LICENCE))
-- Keep upstream attribution intact when redistributing or publishing builds.
+SunnahCaption is an independent fork of Quran Caption. It is not affiliated with, endorsed by, or maintained by the original Quran Caption project.
+
+Quran Caption name, logo, and branding are not licensed under the project open-source license. This fork remains subject to the original CC BY-NC 4.0 license and attribution requirements.
+
+## License
+
+CC BY-NC 4.0 (see [LICENCE](LICENCE)).
