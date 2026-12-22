@@ -11,6 +11,7 @@
 	import { get } from 'svelte/store';
 	import { fade } from 'svelte/transition';
 	import AutoSegmentationModal from './modal/AutoSegmentationModal.svelte';
+	import HadithPicker from './HadithPicker.svelte';
 	import SubtitlePresetPicker from './SubtitlePresetPicker.svelte';
 	import VersePicker from './VersePicker.svelte';
 	import WordsSelector from './WordsSelector.svelte';
@@ -26,6 +27,10 @@
 		editCurrentOrLastSubtitle: () => void;
 	} | null = $state(null);
 	let presetPickerOpen = $state(false);
+	let hadithPickerOpen = $state(false);
+	let hadithCopy = $derived(
+		($LL.editor as unknown as { hadithPicker: { title: () => string } }).hadithPicker
+	);
 	let autoSegmentationModalOpen = $state(false);
 	let controlHelpOpen = $state(false);
 	let hoveredControlHelp = $state<string | null>(null);
@@ -258,9 +263,25 @@
 										$LL.editor.predefinedLabel(),
 										$LL.settings.shortcutCatDesc.PREDEFINED_SUBTITLES()
 									)}
-									onclick={() => (presetPickerOpen = !presetPickerOpen)}
+									onclick={() => {
+										presetPickerOpen = !presetPickerOpen;
+										hadithPickerOpen = false;
+									}}
 								>
 									<span class="material-icons">dashboard_customize</span>
+								</button>
+								<button
+									class="playback-control-button playback-control-button-accent"
+									type="button"
+									disabled={isWbwEditActive}
+									aria-label={hadithCopy.title()}
+									data-help={getControlHelp(hadithCopy.title(), $LL.editor.predefinedLabel())}
+									onclick={() => {
+										hadithPickerOpen = !hadithPickerOpen;
+										presetPickerOpen = false;
+									}}
+								>
+									<span class="material-icons">auto_stories</span>
 								</button>
 								<button
 									class="playback-control-button playback-control-button-accent playback-control-button-ai"
@@ -490,6 +511,10 @@
 									onClose={() => (presetPickerOpen = false)}
 									onAddQuranSubtitle={() => addSubtitle()}
 								/>
+							</div>
+						{:else if hadithPickerOpen}
+							<div class="preset-picker-overlay">
+								<HadithPicker onClose={() => (hadithPickerOpen = false)} />
 							</div>
 						{/if}
 					{/if}

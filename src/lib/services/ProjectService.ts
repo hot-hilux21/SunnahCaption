@@ -44,6 +44,7 @@ export interface CreateEmptyProjectOptions {
 	projectType?: ProjectType;
 	batchId?: number | null;
 	batchOrder?: number | null;
+	hadithCollection?: string | null;
 	videoDimensions?: { width: number; height: number };
 }
 
@@ -251,7 +252,8 @@ export class ProjectService {
 				undefined,
 				options.projectType ?? DEFAULT_PROJECT_TYPE,
 				options.batchId ?? null,
-				options.batchOrder ?? null
+				options.batchOrder ?? null,
+				options.hadithCollection ?? null
 			),
 			await ProjectContent.getDefaultProjectContent()
 		);

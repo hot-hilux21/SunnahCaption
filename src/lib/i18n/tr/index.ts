@@ -17,6 +17,8 @@ const tr = {
 		loading: 'Yükleniyor...',
 		processing: 'İşleniyor...',
 		copy: 'Kopyala',
+		cut: 'Kes',
+		paste: 'Yapıştır',
 		remove: 'Kaldır',
 		error: 'Hata',
 		warning: 'Uyarı',
@@ -151,6 +153,8 @@ const tr = {
 			'Yer işaretlerini, koleksiyonları ve okuma ilerlemesini senkronize etmek için Quran.com hesabınızı bağlayın.'
 	},
 	home: {
+		hadithCollection: 'Hadis koleksiyonu',
+		hadithCollectionNone: 'Varsayılan koleksiyon yok',
 		welcomeBack: 'Tekrar hoş geldiniz!',
 		letsCreate: 'Bugün harika bir şey yaratalım.',
 		newProject: 'Yeni Proje',
@@ -283,6 +287,15 @@ const tr = {
 		continue: 'Devam et'
 	},
 	editor: {
+		hadithPicker: {
+			title: 'Hadis ekle',
+			collection: 'Koleksiyon',
+			search: 'Hadis ara…',
+			add: 'Altyazı ekle',
+			noResults: 'Hadis bulunamadı.',
+			error: 'Hadisler yüklenemedi.',
+			source: 'Kaynak: fawazahmed0/hadith-api'
+		},
 		recitationIntro: {
 			button: 'İstiâze / besmele ekle',
 			title: 'Tilavet girişi',
@@ -416,6 +429,7 @@ const tr = {
 		clipAdditionError: 'Klip Ekleme Hatası',
 		cannotAddMoreClips:
 			'"Sonuna kadar döngü" içeren bir klip zaten mevcut olduğundan daha fazla klip ekleyemezsiniz.',
+		moveClipLeft: 'Klibi olabildiğince sola taşı',
 		audioOverlapHint:
 			'İpucu: Zaman çizelgesinde bir ses klibini katmanlamak ve her ikisini de aynı anda oynatmak için diğerinin üzerine sürükleyin.',
 		backgroundImageError: 'Arka Plan Görüntüsü Hatası',
@@ -2808,6 +2822,10 @@ const tr = {
 		hifzConfirmationMessage:
 			'Bu, tekrarlanan altyazılara sahip yeni bir parça oluşturacaktır. Mevcut altyazılar değiştirilmeyecektir.',
 		shiftAllSubtitles: 'Tüm Altyazıları Kaydır',
+		mergeAllSubtitles: 'Tüm altyazıları birleştir',
+		mergeVerseScope: 'Birleştirme kapsamı',
+		mergeSameVerse: 'Yalnızca aynı ayet içinde',
+		mergeAcrossVerses: 'Ayetler arasında',
 		importSrtTranslation: 'SRT çevirisini içe aktar',
 		srtFileFilter: 'SRT altyazı dosyaları',
 		srtImportSuccess: '"{fileName}" içe aktarıldı ve {count} proje altyazılarıyla eşleştirildi.',
@@ -2864,6 +2882,10 @@ const tr = {
 		noiseReductionSuccess: 'Gürültü azaltıldı. Seçilen klip artık temizlenmiş sesi kullanıyor.',
 		noiseReductionFailed: 'Ses gürültüsü azaltılamadı: {error}',
 		audioEffects: 'Ses efektleri',
+		normalizeAudio: 'Tüm ses kliplerini normalleştir',
+		normalizeAudioSuccess: 'Ses kliplerinin ses yüksekliği normalleştirildi.',
+		normalizeAudioFailed: 'Ses normalleştirilemedi.',
+		normalizeAudioNoClips: 'Ses parçasında duyulabilir klip yok.',
 		audioEffectsDescription: 'Kuran okunuşuna dikkatlice ayarlanmış FFmpeg efektleri uygulayın',
 		audioEffectsSegmentationRecommendation:
 			'En doğru altyazılar için önce orijinal ses üzerinde AI Segmentasyon hizalamasını çalıştırın. Yankı, yankı ve diğer işlemler algılama ve senkronizasyon doğruluğunu azaltabileceğinden, ses efektlerini yalnızca daha sonra uygulayın.',

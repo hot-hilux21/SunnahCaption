@@ -302,6 +302,31 @@ export class SubtitleTrack extends SubtitleVisualMergeTrack {
 	}
 
 	/**
+	 * Ajoute un sous-titre prédéfini de type « Other » contenant un texte libre,
+	 * par exemple un hadith, jusqu'à la position courante du curseur.
+	 * @param {string} text Texte à afficher dans le sous-titre.
+	 * @returns {boolean} `true` lorsque le clip a été ajouté.
+	 */
+	addTextSubtitle(text: string): boolean {
+		ProjectHistoryManager.begin('add text subtitle');
+		try {
+			const startTime = this.getDuration().ms + 1;
+			const endTime = globalState.currentProject?.projectEditorState.timeline.cursorPosition || -1;
+
+			if (endTime < startTime) {
+				toast.error(get(LL).editor.endTimeMustBeGreater());
+				return false;
+			}
+
+			this.clips.push(new PredefinedSubtitleClip(startTime, endTime, 'Other', text));
+
+			return true;
+		} finally {
+			ProjectHistoryManager.commit();
+		}
+	}
+
+	/**
 	 * Ajoute un sous-titre prédéfini jusqu'à la position courante du curseur.
 	 * @param {PredefinedSubtitleType} type Type de sous-titre prédéfini à créer.
 	 * @returns {boolean} `true` lorsque le clip a été ajouté.

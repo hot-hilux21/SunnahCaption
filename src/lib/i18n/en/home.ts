@@ -1,4 +1,6 @@
 const home = {
+	hadithCollection: 'Hadith collection',
+	hadithCollectionNone: 'No default collection',
 	welcomeBack: 'Welcome Back!',
 	letsCreate: "Let's create something amazing today.",
 	newProject: 'New Project',

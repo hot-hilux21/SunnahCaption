@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ProjectHistoryManager } from '$lib/services/undoRedo/ProjectHistoryManager';
+import {
+	canPasteTimelineAsset,
+	editTimelineAsset,
+	pasteTimelineAsset,
+	selectTimelineClip,
+	timelineAssetSelection
+} from '$lib/components/projectEditor/timeline/timelineAssetClipboard.svelte';
 import { initializeClassRegistry } from '$lib/classes/ClassRegistry';
 import {
 	Asset,
@@ -11,6 +18,7 @@ import {
 	Project,
 	ProjectContent,
 	ProjectDetail,
+	ProjectEditorTabs,
 	Style,
 	StylesData,
 	SubtitleClip,
@@ -19,7 +27,7 @@ import {
 	VideoStyle
 } from '$lib/classes';
 import { AssetTrack, CustomTextTrack, SubtitleTrack } from '$lib/classes/Track.svelte';
-import { CustomImageClip, SilenceClip } from '$lib/classes/Clip.svelte';
+import { CustomImageClip, CustomTextClip, SilenceClip } from '$lib/classes/Clip.svelte';
 import { Quran, Verse, Word } from '$lib/classes/Quran';
 import { VerseTranslation } from '$lib/classes/Translation.svelte';
 import * as segmentationAudio from '$lib/services/autoSegmentation/audio';
@@ -416,6 +424,30 @@ describe('ProjectHistoryManager', () => {
 		ProjectHistoryManager.resetForCurrentProject();
 	});
 
+	it('undoes and redoes every group of a bulk subtitle merge in one step', () => {
+		const track = globalState.getSubtitleTrack;
+		track.clips = [
+			new SubtitleClip(0, 999, 1, 1, 0, 0, 'one', [], false, false),
+			new SubtitleClip(1000, 1999, 1, 1, 1, 1, 'two', [], false, true),
+			new SubtitleClip(2000, 2999, 1, 2, 0, 0, 'three', [], false, false),
+			new SubtitleClip(3000, 3999, 1, 2, 1, 1, 'four', [], false, true)
+		];
+
+		track.applyVisualMergeToAll('translation', false);
+		expect(globalState.getSubtitleClips.map((clip) => clip.visualMergeMode)).toEqual(
+			Array(4).fill('translation')
+		);
+		expect(ProjectHistoryManager.undo()).toBe(true);
+		expect(globalState.getSubtitleClips.map((clip) => clip.visualMergeMode)).toEqual(
+			Array(4).fill(null)
+		);
+		expect(ProjectHistoryManager.undo()).toBe(false);
+		expect(ProjectHistoryManager.redo()).toBe(true);
+		expect(globalState.getSubtitleClips.map((clip) => clip.visualMergeMode)).toEqual(
+			Array(4).fill('translation')
+		);
+	});
+
 	it('undoes and redoes a simple style change', () => {
 		const styles = globalState.getVideoStyle.getStylesOfTarget('arabic');
 
@@ -685,6 +717,232 @@ describe('ProjectHistoryManager', () => {
 		expect(globalState.getAudioTrack.clips[1]).toMatchObject({
 			startTime: 1500,
 			sourceStartTime: 1750
+		});
+	});
+
+	it('splits timed images at the cursor and keeps their zoom settings', () => {
+		const assetTrack = new AssetTrack(TrackType.Video);
+		const asset = new Asset();
+		asset.type = AssetType.Image;
+		const clip = new AssetClip(500, 2500, asset.id);
+		clip.animateImageZoom = true;
+		clip.imageZoomEnd = 2;
+		assetTrack.clips = [clip];
+		const project = createAssetSplitTestProject(assetTrack);
+		project.content.assets.push(asset);
+		globalState.currentProject = project;
+		ProjectHistoryManager.resetForCurrentProject();
+		globalState.getTimelineState.cursorPosition = 1500;
+
+		expect(assetTrack.splitAssetClip(clip.id)).toBe(true);
+		expect(assetTrack.clips).toMatchObject([
+			{ startTime: 500, endTime: 1500, animateImageZoom: true, imageZoomEnd: 2 },
+			{
+				startTime: 1500,
+				endTime: 2500,
+				assetId: asset.id,
+				sourceStartTime: 0,
+				animateImageZoom: true,
+				imageZoomEnd: 2
+			}
+		]);
+		expect(ProjectHistoryManager.undo()).toBe(true);
+		expect(globalState.getVideoTrack.clips).toHaveLength(1);
+	});
+
+	it('moves an audio clip to the first gap that fits and restores its position on undo', () => {
+		const track = new AssetTrack(TrackType.Audio);
+		const clip = new AssetClip(4000, 4399, 42);
+		clip.sourceStartTime = 750;
+		clip.volumePercent = 160;
+		const longClip = new AssetClip(0, 899, 1);
+		const overlappingClip = new AssetClip(500, 700, 2);
+		const middleClip = new AssetClip(1100, 1799, 3);
+		const lastClip = new AssetClip(3000, 3999, 4);
+		track.clips = [longClip, overlappingClip, middleClip, lastClip, clip];
+		globalState.currentProject = createAssetSplitTestProject(track);
+		ProjectHistoryManager.resetForCurrentProject();
+
+		expect(track.moveAssetClipLeft(clip.id)).toBe(true);
+		expect(track.clips.map(({ id, startTime }) => [id, startTime])).toEqual([
+			[longClip.id, 0],
+			[overlappingClip.id, 500],
+			[middleClip.id, 1100],
+			[clip.id, 1800],
+			[lastClip.id, 3000]
+		]);
+		expect(clip).toMatchObject({
+			endTime: 2199,
+			duration: 399,
+			sourceStartTime: 750,
+			volumePercent: 160
+		});
+		expect(track.moveAssetClipLeft(clip.id)).toBe(false);
+		expect(ProjectHistoryManager.undo()).toBe(true);
+		expect(globalState.getAudioTrack.clips.at(-1)).toMatchObject({ id: clip.id, startTime: 4000 });
+		expect(ProjectHistoryManager.redo()).toBe(true);
+		expect(globalState.getAudioTrack.clips[3]).toMatchObject({ id: clip.id, startTime: 1800 });
+	});
+
+	it('copies the selected audio clip over an existing clip at the playhead', () => {
+		const track = new AssetTrack(TrackType.Audio);
+		const asset = new Asset();
+		const clip = new AssetClip(0, 2000, asset.id);
+		clip.sourceStartTime = 1000;
+		clip.volumePercent = 160;
+		track.clips = [clip];
+		const project = createAssetSplitTestProject(track);
+		project.content.assets.push(asset);
+		globalState.currentProject = project;
+		ProjectHistoryManager.resetForCurrentProject();
+		timelineAssetSelection.current = {
+			projectId: project.detail.id,
+			trackType: track.type,
+			clipId: clip.id
+		};
+		globalState.getTimelineState.cursorPosition = 1500;
+
+		expect(editTimelineAsset('copy')).toBe(true);
+		expect(pasteTimelineAsset()).toBe(true);
+		expect(track.clips).toHaveLength(2);
+		expect(track.clips[1]).toMatchObject({
+			assetId: asset.id,
+			startTime: 1500,
+			endTime: 3500,
+			sourceStartTime: 1000,
+			volumePercent: 160
+		});
+		expect(track.clips[1].id).not.toBe(clip.id);
+		expect(ProjectHistoryManager.undo()).toBe(true);
+		expect(globalState.getAudioTrack.clips).toHaveLength(1);
+	});
+
+	it('cuts a video clip without moving its neighbor and only pastes into a large enough gap', () => {
+		const track = new AssetTrack(TrackType.Video);
+		const asset = new Asset();
+		const clip = new AssetClip(0, 1000, asset.id);
+		const next = new AssetClip(1500, 2500, asset.id);
+		track.clips = [clip, next];
+		const project = createAssetSplitTestProject(track);
+		project.content.assets.push(asset);
+		const styles = new StylesData('global');
+		styles.overrides[clip.id] = { 'media-scale': 125 };
+		styles.overrideKeyframes[clip.id] = { 'media-scale': [{ time: 350, value: 130 }] };
+		project.content.videoStyle.styles.push(styles);
+		globalState.currentProject = project;
+		ProjectHistoryManager.resetForCurrentProject();
+
+		expect(editTimelineAsset('cut', track, clip.id)).toBe(true);
+		expect(track.clips).toEqual([next]);
+		expect(next.startTime).toBe(1500);
+		expect(pasteTimelineAsset(1000)).toBe(true);
+		expect(track.clips).toEqual([next]);
+		expect(pasteTimelineAsset(3000)).toBe(true);
+		expect(track.clips[1]).toMatchObject({ startTime: 3000, endTime: 4000 });
+		const pastedId = track.clips[1].id;
+		expect(styles.overrides[pastedId]).toEqual({ 'media-scale': 125 });
+		expect(styles.overrideKeyframes[pastedId]).toEqual({
+			'media-scale': [{ time: 3350, value: 130 }]
+		});
+	});
+
+	it('deletes just the selected media clip in Style without replacing the clipboard', () => {
+		const track = new AssetTrack(TrackType.Video);
+		const asset = new Asset();
+		const first = new AssetClip(0, 1000, asset.id);
+		const second = new AssetClip(2000, 3500, asset.id);
+		track.clips = [first, second];
+		const project = createAssetSplitTestProject(track);
+		project.content.assets.push(asset);
+		project.projectEditorState.currentTab = ProjectEditorTabs.Style;
+		globalState.currentProject = project;
+		ProjectHistoryManager.resetForCurrentProject();
+		const styles = project.projectEditorState.stylesEditor;
+		styles.selectOnlyVideo(second);
+		timelineAssetSelection.current = {
+			projectId: project.detail.id,
+			trackType: track.type,
+			clipId: second.id
+		};
+		expect(editTimelineAsset('copy', track, first.id)).toBe(true);
+
+		expect(editTimelineAsset('delete')).toBe(true);
+		expect(track.clips).toEqual([first]);
+		expect(styles.selectedVideos).toHaveLength(0);
+		expect(ProjectHistoryManager.undo()).toBe(true);
+		expect(globalState.getVideoTrack.clips.map((clip) => clip.id)).toEqual([first.id, second.id]);
+		expect(pasteTimelineAsset(5000)).toBe(true);
+		expect(globalState.getVideoTrack.clips[2]).toMatchObject({ startTime: 5000, duration: 1000 });
+	});
+
+	it.each([CustomTextClip, CustomImageClip])(
+		'copies and cuts %s with independent styles and relative ranges',
+		(ClipClass) => {
+			const track = new CustomTextTrack();
+			globalState.currentProject!.content.timeline.tracks.push(track);
+			const contentStyle = ClipClass === CustomTextClip ? 'text' : 'filepath';
+			const source = new ClipClass(
+				new Category({
+					id: ClipClass === CustomTextClip ? 'custom-text-10' : 'custom-image-10',
+					styles: [
+						new Style({ id: contentStyle, value: 'content' }),
+						new Style({ id: 'always-show', value: false }),
+						new Style({
+							id: 'time-ranges',
+							value: [
+								{ startTime: 1000, endTime: 2000 },
+								{ startTime: 3000, endTime: 3500 }
+							]
+						})
+					]
+				})
+			);
+			track.clips = [source];
+			selectTimelineClip(track, source.id);
+			expect(editTimelineAsset('copy')).toBe(true);
+			expect(pasteTimelineAsset(5000)).toBe(true);
+			const pasted = track.clips[1] as CustomTextClip | CustomImageClip;
+			expect(pasted).toBeInstanceOf(ClipClass);
+			expect(pasted.category?.id).not.toBe(source.category?.id);
+			expect(pasted.category?.getStyle(contentStyle)?.value).toBe('content');
+			expect(pasted.getTimedOverlayRanges()).toEqual([
+				{ startTime: 5000, endTime: 6000 },
+				{ startTime: 7000, endTime: 7500 }
+			]);
+			expect(editTimelineAsset('cut')).toBe(true);
+			expect(track.clips).toEqual([source]);
+			expect(ProjectHistoryManager.undo()).toBe(true);
+			expect(globalState.getCustomClipTrack.clips).toHaveLength(2);
+		}
+	);
+
+	it('excludes subtitles from the timeline clipboard and keeps the copied media available', () => {
+		const project = globalState.currentProject!;
+		const audioTrack = new AssetTrack(TrackType.Audio);
+		const asset = new Asset();
+		const audio = new AssetClip(0, 1000, asset.id);
+		audioTrack.clips = [audio];
+		project.content.timeline.tracks.push(audioTrack);
+		project.content.assets.push(asset);
+		selectTimelineClip(audioTrack, audio.id);
+		expect(editTimelineAsset('copy')).toBe(true);
+
+		const track = globalState.getSubtitleTrack;
+		const source = new SubtitleClip(1000, 2000, 1, 1, 0, 0, 'word', [], false, false);
+		track.clips = [source];
+		selectTimelineClip(track, source.id);
+		expect(timelineAssetSelection.current).toBeNull();
+		expect(editTimelineAsset('copy')).toBe(false);
+		expect(editTimelineAsset('copy', track, source.id)).toBe(false);
+		expect(editTimelineAsset('cut', track, source.id)).toBe(false);
+		expect(canPasteTimelineAsset(TrackType.Subtitle)).toBe(false);
+
+		expect(pasteTimelineAsset(3000)).toBe(true);
+		expect(track.clips).toEqual([source]);
+		expect(audioTrack.clips[1]).toMatchObject({
+			assetId: asset.id,
+			startTime: 3000,
+			endTime: 4000
 		});
 	});
 

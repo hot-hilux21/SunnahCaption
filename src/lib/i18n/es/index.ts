@@ -16,6 +16,8 @@ const es = {
 		loading: 'Cargando...',
 		processing: 'Procesando...',
 		copy: 'Copiar',
+		cut: 'Cortar',
+		paste: 'Pegar',
 		remove: 'Eliminar',
 		error: 'Error',
 		warning: 'Advertencia',
@@ -149,6 +151,8 @@ const es = {
 			'Conecte su cuenta de Quran.com para sincronizar marcadores, colecciones y progreso de lectura.'
 	},
 	home: {
+		hadithCollection: 'Colección de hadices',
+		hadithCollectionNone: 'Sin colección predeterminada',
 		welcomeBack: '\u00a1Bienvenido de nuevo!',
 		letsCreate: 'Creemos algo increíble hoy.',
 		newProject: 'Nuevo proyecto',
@@ -581,6 +585,15 @@ const es = {
 			'¿Seguro que desea eliminar el lote «{name}»? Sus {count} proyectos también se eliminarán permanentemente.'
 	},
 	editor: {
+		hadithPicker: {
+			title: 'Insertar un hadiz',
+			collection: 'Colección',
+			search: 'Buscar hadices…',
+			add: 'Añadir subtítulo',
+			noResults: 'No se encontraron hadices.',
+			error: 'No se pudieron cargar los hadices.',
+			source: 'Fuente: fawazahmed0/hadith-api'
+		},
 		recitationIntro: {
 			button: 'Añadir istiʿādha / basmala',
 			title: 'Introducción de la recitación',
@@ -720,6 +733,7 @@ const es = {
 		clipAdditionError: 'Error al agregar clip',
 		cannotAddMoreClips:
 			'No se pueden agregar más clips porque ya hay un clip con \u00ab\u00a0Repetir hasta el final\u00a0\u00bb presente.',
+		moveClipLeft: 'Mover el clip lo más a la izquierda posible',
 		audioOverlapHint:
 			'Consejo: arrastra un clip de audio sobre otro en la línea de tiempo para superponerlos y reproducirlos al mismo tiempo.',
 		backgroundImageError: 'Error de imagen de fondo',
@@ -3159,6 +3173,10 @@ const es = {
 		hifzConfirmationMessage:
 			'Esto creará una nueva pista con subtítulos repetidos. Los subtítulos existentes no se modificarán.',
 		shiftAllSubtitles: 'Desplazar todos los subtítulos',
+		mergeAllSubtitles: 'Fusionar todos los subtítulos',
+		mergeVerseScope: 'Alcance de la fusión',
+		mergeSameVerse: 'Solo dentro del mismo versículo',
+		mergeAcrossVerses: 'Entre versículos',
 		importSrtTranslation: 'Importar traducción SRT',
 		srtFileFilter: 'Archivos de subtítulos SRT',
 		srtImportSuccess: 'Se importó «{fileName}» y se asoció con {count} subtítulos del proyecto.',
@@ -3216,6 +3234,10 @@ const es = {
 		noiseReductionSuccess: 'Ruido reducido. El clip seleccionado ahora usa el audio limpio.',
 		noiseReductionFailed: 'No se pudo reducir el ruido del audio: {error}',
 		audioEffects: 'Efectos de audio',
+		normalizeAudio: 'Normalizar todos los clips de audio',
+		normalizeAudioSuccess: 'Se normalizó la sonoridad de los clips de audio.',
+		normalizeAudioFailed: 'No se pudo normalizar el audio.',
+		normalizeAudioNoClips: 'No hay clips audibles en la pista de audio.',
 		audioEffectsDescription:
 			'Aplica efectos FFmpeg ajustados cuidadosamente para la recitación del Corán',
 		audioEffectsSegmentationRecommendation:

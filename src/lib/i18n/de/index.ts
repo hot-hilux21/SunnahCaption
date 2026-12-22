@@ -16,6 +16,8 @@ const de = {
 		loading: 'Lädt...',
 		processing: 'Verarbeitung...',
 		copy: 'Kopieren',
+		cut: 'Ausschneiden',
+		paste: 'Einfügen',
 		remove: 'Entfernen',
 		error: 'Fehler',
 		warning: 'Warnung',
@@ -150,6 +152,8 @@ const de = {
 			'Verbinden Sie Ihr Quran.com-Konto, um Lesezeichen, Sammlungen und Lesefortschritt zu synchronisieren.'
 	},
 	home: {
+		hadithCollection: 'Hadith-Sammlung',
+		hadithCollectionNone: 'Keine Standardsammlung',
 		welcomeBack: 'Willkommen zurück!',
 		letsCreate: 'Lassen Sie uns heute etwas Großartiges schaffen.',
 		newProject: 'Neues Projekt',
@@ -589,6 +593,15 @@ const de = {
 			'Möchten Sie den Batch „{name}“ wirklich löschen? Seine {count} Projekte werden ebenfalls dauerhaft gelöscht.'
 	},
 	editor: {
+		hadithPicker: {
+			title: 'Hadith einfügen',
+			collection: 'Sammlung',
+			search: 'Hadithe durchsuchen…',
+			add: 'Untertitel hinzufügen',
+			noResults: 'Keine Hadithe gefunden.',
+			error: 'Hadithe konnten nicht geladen werden.',
+			source: 'Quelle: fawazahmed0/hadith-api'
+		},
 		recitationIntro: {
 			button: 'Istiʿādha / Basmala hinzufügen',
 			title: 'Einleitung der Rezitation',
@@ -731,6 +744,7 @@ const de = {
 		clipAdditionError: 'Clip-Hinzufügungsfehler',
 		cannotAddMoreClips:
 			'Sie können keine weiteren Clips hinzufügen, da bereits ein Clip mit « Bis zum Ende wiederholen » vorhanden ist.',
+		moveClipLeft: 'Clip so weit wie möglich nach links verschieben',
 		audioOverlapHint:
 			'Tipp: Ziehe einen Audioclip in der Timeline über einen anderen, um sie zu überlagern und gleichzeitig abzuspielen.',
 		backgroundImageError: 'Hintergrundbildfehler',
@@ -3170,6 +3184,10 @@ const de = {
 		hifzConfirmationMessage:
 			'Dies erstellt eine neue Spur mit wiederholten Untertiteln. Vorhandene Untertitel werden nicht verändert.',
 		shiftAllSubtitles: 'Alle Untertitel verschieben',
+		mergeAllSubtitles: 'Alle Untertitel zusammenführen',
+		mergeVerseScope: 'Bereich der Zusammenführung',
+		mergeSameVerse: 'Nur innerhalb eines Verses',
+		mergeAcrossVerses: 'Versübergreifend',
 		importSrtTranslation: 'SRT-Übersetzung importieren',
 		srtFileFilter: 'SRT-Untertiteldateien',
 		srtImportSuccess: '„{fileName}“ importiert und {count} Projektuntertiteln zugeordnet.',
@@ -3228,6 +3246,10 @@ const de = {
 			'Rauschen reduziert. Der ausgewählte Clip verwendet jetzt das bereinigte Audio.',
 		noiseReductionFailed: 'Audiorauschen konnte nicht reduziert werden: {error}',
 		audioEffects: 'Audioeffekte',
+		normalizeAudio: 'Alle Audioclips normalisieren',
+		normalizeAudioSuccess: 'Die Lautstärke der Audioclips wurde normalisiert.',
+		normalizeAudioFailed: 'Die Audionormalisierung ist fehlgeschlagen.',
+		normalizeAudioNoClips: 'Die Audiospur enthält keine hörbaren Clips.',
 		audioEffectsDescription: 'Sorgfältig abgestimmte FFmpeg-Effekte auf Koranrezitation anwenden',
 		audioEffectsSegmentationRecommendation:
 			'Für möglichst genaue Untertitel sollte zuerst die AI-Segmentation-Ausrichtung mit dem Originalton ausgeführt werden. Wenden Sie Audioeffekte erst danach an, da Echo, Hall und andere Bearbeitungen die Erkennungs- und Synchronisierungsgenauigkeit verringern können.',

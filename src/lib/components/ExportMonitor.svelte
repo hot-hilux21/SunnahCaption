@@ -507,13 +507,6 @@
 					<span class="material-icons text-xl">folder_open</span>
 				</button>
 				<button
-					class="text-xs text-gray-300 hover:text-white disabled:opacity-50 disabled:cursor-default cursor-pointer whitespace-nowrap"
-					onclick={clearExportCache}
-					disabled={clearingExportCache}
-				>
-					{$LL.exporterMonitor.clearExportCache()}
-				</button>
-				<button
 					class="flex text-gray-400 hover:text-white transition-colors cursor-pointer"
 					onclick={() => (globalState.uiState.showExportMonitor = false)}
 					aria-label={$LL.exporterMonitor.closeExportMonitor()}

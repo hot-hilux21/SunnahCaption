@@ -16,6 +16,8 @@ const zh = {
 		loading: '加载中...',
 		processing: '处理中...',
 		copy: '复制',
+		cut: '剪切',
+		paste: '粘贴',
 		remove: '移除',
 		error: '错误',
 		warning: '警告',
@@ -145,6 +147,8 @@ const zh = {
 		quranComDescription: '连接您的 Quran.com 账户以同步书签、收藏集和阅读进度。'
 	},
 	home: {
+		hadithCollection: '圣训集',
+		hadithCollectionNone: '无默认选集',
 		welcomeBack: '欢迎回来！',
 		letsCreate: '今天来创造一些精彩的东西吧。',
 		newProject: '新建项目',
@@ -554,6 +558,15 @@ const zh = {
 		deleteBatchConfirm: '确定要删除批次“{name}”吗？其中的 {count} 个项目也将被永久删除。'
 	},
 	editor: {
+		hadithPicker: {
+			title: '插入圣训',
+			collection: '选集',
+			search: '搜索圣训…',
+			add: '添加字幕',
+			noResults: '未找到圣训。',
+			error: '无法加载圣训。',
+			source: '来源：fawazahmed0/hadith-api'
+		},
 		recitationIntro: {
 			button: '添加求护词 / 奉主名词',
 			title: '诵读开场',
@@ -673,6 +686,7 @@ const zh = {
 		cannotShiftBeforeZero: '无法移动：一个或多个字幕将在 0ms 之前开始。',
 		clipAdditionError: '剪辑添加错误',
 		cannotAddMoreClips: '无法添加更多剪辑，因为已存在一个\u300c循环至结束\u300d的剪辑。',
+		moveClipLeft: '将片段尽可能向左移动',
 		audioOverlapHint: '提示：在时间轴上将一个音频剪辑拖到另一个上，即可叠加并同时播放它们。',
 		backgroundImageError: '背景图片错误',
 		cannotAddBackgroundImage: '在此上下文中不支持背景图片时，无法将背景图片添加到时间轴。',
@@ -2867,6 +2881,10 @@ const zh = {
 		hifzConfirmation: 'Hifz 重复确认',
 		hifzConfirmationMessage: '这将创建一个包含重复字幕的新轨道。现有字幕不会被修改。',
 		shiftAllSubtitles: '移动所有字幕',
+		mergeAllSubtitles: '合并所有字幕',
+		mergeVerseScope: '合并范围',
+		mergeSameVerse: '仅限同一节经文',
+		mergeAcrossVerses: '跨经文合并',
 		importSrtTranslation: '导入 SRT 翻译',
 		srtFileFilter: 'SRT 字幕文件',
 		srtImportSuccess: '已导入“{fileName}”，并匹配了项目中的 {count} 个字幕。',
@@ -2919,6 +2937,10 @@ const zh = {
 		noiseReductionSuccess: '降噪完成。所选剪辑现在使用清理后的音频。',
 		noiseReductionFailed: '音频降噪失败：{error}',
 		audioEffects: '音频效果',
+		normalizeAudio: '标准化所有音频片段的响度',
+		normalizeAudioSuccess: '已标准化音频片段的响度。',
+		normalizeAudioFailed: '无法标准化音频响度。',
+		normalizeAudioNoClips: '音轨上没有可听的片段。',
 		audioEffectsDescription: '为古兰经诵读应用精心调校的 FFmpeg 效果',
 		audioEffectsSegmentationRecommendation:
 			'为了获得最准确的字幕，请先对原始音频运行 AI Segmentation 对齐，然后再应用音频效果。回声、混响和其他处理可能会降低检测与同步的准确度。',

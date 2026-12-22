@@ -57,6 +57,10 @@ const tools = {
 	hifzConfirmationMessage:
 		'This will create a new track with repeated subtitles. Existing subtitles will not be modified.',
 	shiftAllSubtitles: 'Shift All Subtitles',
+	mergeAllSubtitles: 'Merge All Subtitles',
+	mergeVerseScope: 'Merge scope',
+	mergeSameVerse: 'Same verse only',
+	mergeAcrossVerses: 'Across verses',
 	importSrtTranslation: 'Import SRT translation',
 	srtFileFilter: 'SRT subtitle files',
 	srtImportSuccess: 'Imported "{fileName}" and matched {count} project subtitles.',
@@ -113,6 +117,10 @@ const tools = {
 	noiseReductionSuccess: 'Noise reduced. The selected clip now uses the cleaned audio.',
 	noiseReductionFailed: 'Failed to reduce audio noise: {error}',
 	audioEffects: 'Audio effects',
+	normalizeAudio: 'Normalize all audio clips',
+	normalizeAudioSuccess: 'Audio clip loudness normalized.',
+	normalizeAudioFailed: 'Audio normalization failed.',
+	normalizeAudioNoClips: 'There are no audible clips on the audio track.',
 	audioEffectsDescription: 'Apply carefully tuned FFmpeg effects to Quran recitation',
 	audioEffectsSegmentationRecommendation:
 		'For the most accurate subtitles, run AI Segmentation alignment on the original audio first. Apply audio effects only afterwards, since echo, reverb, and other processing can reduce detection and synchronization accuracy.',

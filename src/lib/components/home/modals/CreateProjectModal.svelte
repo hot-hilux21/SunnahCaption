@@ -7,8 +7,12 @@
 	} from '$lib/services/ProjectService';
 	import { globalState } from '$lib/runes/main.svelte';
 	import toast from 'svelte-5-french-toast';
-	import LL from '$lib/i18n/i18n-svelte';
+	import LL, { locale } from '$lib/i18n/i18n-svelte';
 	import { get } from 'svelte/store';
+	import { onMount } from 'svelte';
+	import { FawazHadithApiProvider } from '$lib/services/hadith/FawazHadithApiProvider';
+	import { getHadithLanguage } from '$lib/services/hadith/hadithLocale';
+	import type { HadithCollection } from '$lib/types/hadith';
 	import AutocompleteInput from '$lib/components/misc/AutocompleteInput.svelte';
 	import RecitersManager from '$lib/classes/Reciter';
 	import { discordService } from '$lib/services/DiscordService';
@@ -42,7 +46,16 @@
 	let projectTypeOptions: readonly ProjectType[] = $derived(
 		globalState.settings?.defaultValuesSettings.projectCategories ?? PROJECT_TYPE_OPTIONS
 	);
-	let homeCopy = $derived($LL.home as unknown as { addCategoryOption: () => string });
+	const hadithProvider = new FawazHadithApiProvider();
+	let hadithCollections = $state<HadithCollection[]>([]);
+	let hadithCollection = $state('');
+	let homeCopy = $derived(
+		$LL.home as unknown as {
+			addCategoryOption: () => string;
+			hadithCollection: () => string;
+			hadithCollectionNone: () => string;
+		}
+	);
 	let videoFormats = $derived([
 		{
 			value: 'landscape' as const,
@@ -83,6 +96,19 @@
 		}
 	});
 
+	// Charge les collections dans la langue de l'interface pour alimenter le sélecteur.
+	onMount(() => {
+		void (async () => {
+			try {
+				hadithCollections = await hadithProvider.getCollections(
+					getHadithLanguage(get(locale))
+				);
+			} catch {
+				hadithCollections = [];
+			}
+		})();
+	});
+
 	/**
 	 * Sélectionne une catégorie ou ouvre directement leur gestion dans les paramètres.
 	 * @param {Event} event Événement de changement de la liste.
@@ -117,6 +143,7 @@
 			name,
 			reciter,
 			projectType,
+			hadithCollection: hadithCollection || undefined,
 			videoDimensions
 		});
 		AnalyticsService.trackProjectCreated(projectType, reciter.trim().length > 0);
@@ -292,6 +319,32 @@
 						<option value={option}>{option}</option>
 					{/each}
 					<option value={ADD_CATEGORY_VALUE}>{homeCopy.addCategoryOption()}</option>
+				</select>
+				<span
+					class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 material-icons text-thirdly"
+				>
+					expand_more
+				</span>
+			</div>
+		</div>
+
+		<div class="space-y-2">
+			<label for="hadith-collection" class="flex items-center gap-2 text-sm font-semibold text-primary">
+				<span class="material-icons text-accent-primary text-base">menu_book</span>
+				{homeCopy.hadithCollection()}
+			</label>
+			<div class="relative">
+				<select
+					id="hadith-collection"
+					bind:value={hadithCollection}
+					class="w-full rounded-xl border border-color bg-bg-secondary px-4 py-3 text-primary shadow-inner"
+				>
+					<option value="">{homeCopy.hadithCollectionNone()}</option>
+					{#each hadithCollections as collection (collection.id)}
+						<option value={collection.id}>
+							{collection.name} ({collection.language})
+						</option>
+					{/each}
 				</select>
 				<span
 					class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 material-icons text-thirdly"

@@ -16,6 +16,8 @@ const fr = {
 		loading: 'Chargement...',
 		processing: 'Traitement...',
 		copy: 'Copier',
+		cut: 'Couper',
+		paste: 'Coller',
 		remove: 'Supprimer',
 		error: 'Erreur',
 		warning: 'Attention',
@@ -149,6 +151,8 @@ const fr = {
 			'Connectez votre compte Quran.com pour synchroniser les marque-pages, collections et progression de lecture.'
 	},
 	home: {
+		hadithCollection: 'Collection de hadiths',
+		hadithCollectionNone: 'Aucune collection par défaut',
 		welcomeBack: 'Bon retour\u00a0!',
 		letsCreate: 'Créons quelque chose d\u2019incroyable aujourd\u2019hui.',
 		newProject: 'Nouveau projet',
@@ -586,6 +590,15 @@ const fr = {
 			'Êtes-vous sûr de vouloir supprimer le batch « {name} » ? Ses {count} projet(s) seront également supprimés définitivement.'
 	},
 	editor: {
+		hadithPicker: {
+			title: 'Insérer un hadith',
+			collection: 'Collection',
+			search: 'Rechercher des hadiths…',
+			add: 'Ajouter le sous-titre',
+			noResults: 'Aucun hadith trouvé.',
+			error: 'Impossible de charger les hadiths.',
+			source: 'Source : fawazahmed0/hadith-api'
+		},
 		recitationIntro: {
 			button: 'Ajouter istiʿādha / basmala',
 			title: 'Introduction de la récitation',
@@ -726,6 +739,7 @@ const fr = {
 		clipAdditionError: 'Erreur d\u2019ajout de clip',
 		cannotAddMoreClips:
 			'Impossible d\u2019ajouter plus de clips car un clip avec \u00ab\u00a0Boucler jusqu\u2019à la fin\u00a0\u00bb est déjà présent.',
+		moveClipLeft: 'Déplacer le clip au plus à gauche',
 		audioOverlapHint:
 			'Astuce\u00a0: faites glisser un clip audio sur un autre dans la timeline pour les superposer et les lire simultanément.',
 		backgroundImageError: 'Erreur d\u2019image d\u2019arrière-plan',
@@ -3190,6 +3204,10 @@ const fr = {
 		hifzConfirmationMessage:
 			'Cela créera une nouvelle piste avec des sous-titres répétés. Les sous-titres existants ne seront pas modifiés.',
 		shiftAllSubtitles: 'Décaler tous les sous-titres',
+		mergeAllSubtitles: 'Fusionner tous les sous-titres',
+		mergeVerseScope: 'Portée de la fusion',
+		mergeSameVerse: 'Même verset uniquement',
+		mergeAcrossVerses: 'Entre versets',
 		importSrtTranslation: 'Importer une traduction SRT',
 		srtFileFilter: 'Fichiers de sous-titres SRT',
 		srtImportSuccess:
@@ -3247,6 +3265,10 @@ const fr = {
 		noiseReductionSuccess: 'Bruit réduit. Le clip sélectionné utilise maintenant l’audio nettoyé.',
 		noiseReductionFailed: 'Échec de la réduction du bruit audio\u00a0: {error}',
 		audioEffects: 'Effets audio',
+		normalizeAudio: 'Normaliser tous les clips audio',
+		normalizeAudioSuccess: 'La sonie des clips audio a été normalisée.',
+		normalizeAudioFailed: 'Impossible de normaliser le volume des clips audio.',
+		normalizeAudioNoClips: 'Aucun clip audible sur la piste audio.',
 		audioEffectsDescription: 'Appliquer des effets FFmpeg soigneusement réglés pour la récitation',
 		audioEffectsSegmentationRecommendation:
 			'Pour obtenir des sous-titres aussi précis que possible, lancez d’abord l’alignement AI Segmentation sur l’audio original. Appliquez les effets audio seulement ensuite, car l’écho, la réverbération et les autres traitements peuvent réduire la précision de la détection et de la synchronisation.',

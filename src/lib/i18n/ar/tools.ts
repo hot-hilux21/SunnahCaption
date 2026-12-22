@@ -52,6 +52,10 @@ const tools = {
 	hifzConfirmationMessage:
 		'سيؤدي هذا إلى إنشاء مسار جديد مع ترجمات متكررة. لن يتم تعديل الترجمات الموجودة.',
 	shiftAllSubtitles: 'تحويل كافة الترجمات',
+	mergeAllSubtitles: 'دمج جميع الترجمات',
+	mergeVerseScope: 'نطاق الدمج',
+	mergeSameVerse: 'داخل الآية نفسها فقط',
+	mergeAcrossVerses: 'عبر الآيات',
 	importSrtTranslation: 'استيراد ترجمة SRT',
 	srtFileFilter: 'ملفات الترجمة SRT',
 	srtImportSuccess: 'تم استيراد "{fileName}" وترجمات مشروع {count} المطابقة.',
@@ -106,6 +110,10 @@ const tools = {
 	noiseReductionSuccess: 'تم تقليل الضوضاء. يستخدم المقطع المحدد الآن الصوت المنظف.',
 	noiseReductionFailed: 'فشل في تقليل ضوضاء الصوت: {error}',
 	audioEffects: 'المؤثرات الصوتية',
+	normalizeAudio: 'توحيد جهارة جميع المقاطع الصوتية',
+	normalizeAudioSuccess: 'تم توحيد جهارة المقاطع الصوتية.',
+	normalizeAudioFailed: 'تعذّر توحيد جهارة الصوت.',
+	normalizeAudioNoClips: 'لا توجد مقاطع مسموعة على المسار الصوتي.',
 	audioEffectsDescription: 'طبّق مؤثرات FFmpeg مضبوطة بعناية لتلاوة القرآن',
 	audioEffectsSegmentationRecommendation:
 		'للحصول على أدق ترجمة زمنية، شغّل محاذاة AI Segmentation على الصوت الأصلي أولًا. طبّق المؤثرات الصوتية بعد ذلك فقط، لأن الصدى والتردّد والمعالجة الأخرى قد تقلل دقة الاكتشاف والمزامنة.',

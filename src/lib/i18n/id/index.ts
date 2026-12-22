@@ -20,6 +20,8 @@ const id = {
 		loading: 'Memuat...',
 		processing: 'Memproses...',
 		copy: 'Salin',
+		cut: 'Potong',
+		paste: 'Tempel',
 		remove: 'Hapus',
 		error: 'Error',
 		warning: 'Peringatan',
@@ -105,6 +107,8 @@ const id = {
 			'Hubungkan akun Quran.com kamu untuk menyinkronkan bookmark, koleksi, dan progres bacaan.'
 	},
 	home: {
+		hadithCollection: 'Koleksi hadis',
+		hadithCollectionNone: 'Tanpa koleksi bawaan',
 		...baseEn.home,
 		welcomeBack: 'Selamat datang kembali!',
 		letsCreate: 'Yuk bikin sesuatu yang keren hari ini.',
@@ -798,7 +802,19 @@ const id = {
 			'Dapatkan API key gratis kamu di pixabay.com/api/docs. Disimpan sebagai plain text di settings.json.'
 	},
 	editor: {
+		hadithPicker: {
+			title: 'Sisipkan hadis',
+			collection: 'Koleksi',
+			search: 'Cari hadis…',
+			add: 'Tambahkan subtitel',
+			noResults: 'Hadis tidak ditemukan.',
+			error: 'Gagal memuat hadis.',
+			source: 'Sumber: fawazahmed0/hadith-api'
+		},
 		...baseEn.editor,
+		mergeArabic: 'Gabungkan teks Arab',
+		mergeTranslation: 'Gabungkan terjemahan',
+		mergeBoth: 'Gabungkan keduanya',
 		recitationIntro: {
 			button: 'Tambahkan istiʿādha / basmalah',
 			title: 'Pembuka tilawah',
@@ -980,6 +996,7 @@ const id = {
 		clipAdditionError: 'Error penambahan clip',
 		cannotAddMoreClips:
 			'Tidak bisa menambahkan clip lagi karena clip dengan "Loop until the end" sudah ada.',
+		moveClipLeft: 'Geser klip sejauh mungkin ke kiri',
 		audioOverlapHint:
 			'Tips: seret satu klip audio ke atas klip lain di timeline untuk menumpuk dan memutar keduanya secara bersamaan.',
 		backgroundImageError: 'Error gambar latar belakang',
@@ -1994,6 +2011,10 @@ const id = {
 		hifzConfirmationMessage:
 			'Ini akan membuat track baru dengan subtitle berulang. Subtitle yang sudah ada tidak akan diubah.',
 		shiftAllSubtitles: 'Geser semua subtitle',
+		mergeAllSubtitles: 'Gabungkan semua subtitle',
+		mergeVerseScope: 'Cakupan penggabungan',
+		mergeSameVerse: 'Hanya dalam ayat yang sama',
+		mergeAcrossVerses: 'Lintas ayat',
 		importSrtTranslation: 'Impor terjemahan SRT',
 		srtFileFilter: 'File subtitle SRT',
 		srtImportSuccess:
@@ -2045,6 +2066,10 @@ const id = {
 			'Noise berhasil dikurangi. Clip terpilih sekarang menggunakan audio yang sudah dibersihkan.',
 		noiseReductionFailed: 'Gagal mengurangi noise audio: {error}',
 		audioEffects: 'Efek audio',
+		normalizeAudio: 'Normalkan semua klip audio',
+		normalizeAudioSuccess: 'Tingkat kenyaringan klip audio telah dinormalkan.',
+		normalizeAudioFailed: 'Normalisasi audio gagal.',
+		normalizeAudioNoClips: 'Tidak ada klip yang terdengar di trek audio.',
 		audioEffectsDescription: 'Terapkan efek FFmpeg yang disesuaikan untuk lantunan Al-Qur’an',
 		audioEffectsSegmentationRecommendation:
 			'Untuk subtitle yang paling akurat, jalankan penyelarasan AI Segmentation pada audio asli terlebih dahulu. Terapkan efek audio hanya setelahnya karena gema, reverb, dan pemrosesan lain dapat mengurangi akurasi deteksi dan sinkronisasi.',

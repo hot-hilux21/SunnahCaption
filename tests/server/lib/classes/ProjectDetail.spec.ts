@@ -70,6 +70,27 @@ describe('ProjectDetail project type', () => {
 		expect(detail.matchSearchQuery('recitation')).toBe(true);
 	});
 
+	it('persists the default hadith collection and defaults old projects to null', () => {
+		const detail = new ProjectDetail(
+			'Night 27',
+			'Reciter',
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			'eng-bukhari'
+		);
+		const serialized = detail.toJSON() as Record<string, unknown>;
+
+		expect((ProjectDetail.fromJSON(serialized) as ProjectDetail).hadithCollection).toBe(
+			'eng-bukhari'
+		);
+
+		delete serialized.hadithCollection;
+		expect((ProjectDetail.fromJSON(serialized) as ProjectDetail).hadithCollection).toBeNull();
+	});
+
 	it('loads old serialized projects without batch metadata', () => {
 		const detail = new ProjectDetail('Night 27', 'Muhammad Al Luhaidan');
 		const serialized = detail.toJSON() as Record<string, unknown>;

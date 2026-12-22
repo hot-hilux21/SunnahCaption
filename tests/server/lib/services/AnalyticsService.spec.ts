@@ -127,11 +127,11 @@ describe('analytics privacy sanitizer', () => {
 });
 
 describe('analytics surface and queue', () => {
-	it('marks queued and immediate events as Quran Caption without allowing caller overrides', () => {
+	it('marks queued and immediate events as Sunnah Caption without allowing caller overrides', () => {
 		const capture = vi.spyOn(posthog, 'capture').mockReturnValue(undefined);
 		AnalyticsService.track('queued_event', { app_name: 'Minbar Studio', project_name: 'Private' });
 		expect(internals.eventQueue[0].properties).toEqual({
-			app_name: 'Quran Caption',
+			app_name: 'Sunnah Caption',
 			app_locale: 'en'
 		});
 		internals.state = 'ready';
@@ -140,7 +140,7 @@ describe('analytics surface and queue', () => {
 			project_name: 'Private'
 		});
 		expect(capture).toHaveBeenCalledWith('immediate_event', {
-			app_name: 'Quran Caption',
+			app_name: 'Sunnah Caption',
 			app_locale: 'en'
 		});
 	});

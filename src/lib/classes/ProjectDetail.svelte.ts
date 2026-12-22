@@ -30,6 +30,7 @@ export class ProjectDetail extends SerializableBase {
 	updatedAt: Date;
 	batchId: number | null;
 	batchOrder: number | null;
+	hadithCollection: string | null;
 
 	verseRange: VerseRange;
 	duration: Duration;
@@ -48,6 +49,7 @@ export class ProjectDetail extends SerializableBase {
 	 * @param projectType Type du projet
 	 * @param batchId Identifiant éventuel du batch parent
 	 * @param batchOrder Position éventuelle dans le batch parent
+	 * @param hadithCollection Collection de hadiths par défaut du projet
 	 */
 	constructor(
 		name: string,
@@ -56,7 +58,8 @@ export class ProjectDetail extends SerializableBase {
 		updatedAt?: Date,
 		projectType: ProjectType = DEFAULT_PROJECT_TYPE,
 		batchId: number | null = null,
-		batchOrder: number | null = null
+		batchOrder: number | null = null,
+		hadithCollection: string | null = null
 	) {
 		super();
 
@@ -69,6 +72,7 @@ export class ProjectDetail extends SerializableBase {
 		this.updatedAt = $state(updatedAt || new Date());
 		this.batchId = $state(batchId);
 		this.batchOrder = $state(batchOrder);
+		this.hadithCollection = $state(hadithCollection);
 
 		this.percentageCaptioned = $state(0);
 		this.status = $state(Status.NOT_SET);
@@ -259,6 +263,7 @@ export class ProjectDetail extends SerializableBase {
 			detail.projectType = normalizeProjectType(detail.projectType);
 			detail.batchId = detail.batchId ?? null;
 			detail.batchOrder = detail.batchOrder ?? null;
+			detail.hadithCollection = detail.hadithCollection ?? null;
 		}
 		return detail;
 	}

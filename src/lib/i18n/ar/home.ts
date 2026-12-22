@@ -1,4 +1,6 @@
 const home = {
+	hadithCollection: 'مجموعة الحديث',
+	hadithCollectionNone: 'لا توجد مجموعة افتراضية',
 	welcomeBack: 'مرحبًا بعودتك!',
 	letsCreate: 'دعونا نصنع شيئاً مذهلاً اليوم.',
 	newProject: 'مشروع جديد',
