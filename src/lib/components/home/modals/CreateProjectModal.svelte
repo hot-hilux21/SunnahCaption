@@ -13,8 +13,6 @@
 	import { FawazHadithApiProvider } from '$lib/services/hadith/FawazHadithApiProvider';
 	import { getHadithLanguage } from '$lib/services/hadith/hadithLocale';
 	import type { HadithCollection } from '$lib/types/hadith';
-	import AutocompleteInput from '$lib/components/misc/AutocompleteInput.svelte';
-	import RecitersManager from '$lib/classes/Reciter';
 	import { discordService } from '$lib/services/DiscordService';
 	import { AnalyticsService } from '$lib/services/AnalyticsService';
 	import {
@@ -29,7 +27,6 @@
 	let { close } = $props();
 
 	let name: string = $state('');
-	let reciter: string = $state('');
 	let selectedVideoFormat = $state<VideoFormat>('landscape');
 	let selectedVideoQuality = $state<ProjectVideoQuality>('1080p');
 	let customVideoDimensions = $state({ width: 1920, height: 1080 });
@@ -132,21 +129,20 @@
 			return;
 		}
 
-		// Vérifie que ni le nom ni le récitateur contiennent des chars interdit
-		// par windows pour les noms de fichiers
-		if (Utilities.isPathNotSafe(name) || Utilities.isPathNotSafe(reciter)) {
+		// Vérifie que le nom ne contient pas de caractères interdits par Windows.
+		if (Utilities.isPathNotSafe(name)) {
 			toast.error(get(LL).home.projectNameInvalidCharacters());
 			return;
 		}
 
 		const project = await ProjectService.createEmptyProject({
 			name,
-			reciter,
+			reciter: '',
 			projectType,
 			hadithCollection: hadithCollection || undefined,
 			videoDimensions
 		});
-		AnalyticsService.trackProjectCreated(projectType, reciter.trim().length > 0);
+		AnalyticsService.trackProjectCreated(projectType, false);
 
 		// Ouvre le projet
 		globalState.currentProject = project;
@@ -218,19 +214,6 @@
 					</span>
 				</div>
 			</div>
-		</div>
-		<!-- Reciter Field with Autocomplete -->
-		<div data-tour-hide-tooltip-on-focus style="position: relative; z-index: 1000;">
-			<AutocompleteInput
-				bind:value={reciter}
-				suggestions={RecitersManager.getRecitersWithCustomOnes()}
-				placeholder={$LL.home.searchReciters()}
-				maxlength={ProjectDetail.RECITER_MAX_LENGTH}
-				icon="person"
-				labelIcon="record_voice_over"
-				label={$LL.home.reciter()}
-				onEnterPress={createProjectButtonClick}
-			/>
 		</div>
 		<div data-tour-id="create-project-tour-anchor" aria-hidden="true"></div>
 

@@ -3,7 +3,9 @@
 	import { globalState } from '$lib/runes/main.svelte';
 	import { FawazHadithApiProvider } from '$lib/services/hadith/FawazHadithApiProvider';
 	import { getHadithLanguage } from '$lib/services/hadith/hadithLocale';
+	import { getSunnahComUrl, parseHadithLink } from '$lib/services/hadith/hadithLink';
 	import type { Hadith, HadithCollection } from '$lib/types/hadith';
+	import { openUrl } from '@tauri-apps/plugin-opener';
 	import { onMount } from 'svelte';
 	import { get } from 'svelte/store';
 
@@ -15,6 +17,7 @@
 	let hadiths = $state<Hadith[]>([]);
 	let selectedHadithKey = $state<string | null>(null);
 	let search = $state('');
+	let linkInput = $state('');
 	let isLoading = $state(false);
 	let errorMessage = $state('');
 	let loadToken = 0;
@@ -25,6 +28,10 @@
 				title: () => string;
 				collection: () => string;
 				search: () => string;
+				linkPlaceholder: () => string;
+				load: () => string;
+				invalidLink: () => string;
+				openOnSunnah: () => string;
 				add: () => string;
 				noResults: () => string;
 				error: () => string;
@@ -49,6 +56,7 @@
 	let selectedHadith = $derived(
 		hadiths.find((hadith) => hadithKey(hadith) === selectedHadithKey) ?? null
 	);
+	let selectedSunnahUrl = $derived(selectedHadith ? getSunnahComUrl(selectedHadith) : null);
 
 	/**
 	 * Construit une clé stable pour identifier un hadith dans la liste.
@@ -64,7 +72,7 @@
 	 * @param {string} collection Identifiant de l'édition.
 	 * @returns {Promise<void>}
 	 */
-	async function loadHadiths(collection: string): Promise<void> {
+	async function loadHadiths(collection: string, hadithNumber?: number): Promise<void> {
 		const token = ++loadToken;
 		isLoading = true;
 		errorMessage = '';
@@ -73,12 +81,36 @@
 
 		try {
 			const loaded = await provider.getHadiths({ collection });
-			if (token === loadToken) hadiths = loaded;
+			if (token === loadToken) {
+				hadiths = loaded;
+				if (hadithNumber !== undefined) {
+					const target = loaded.find((hadith) => String(hadith.number) === String(hadithNumber));
+					selectedHadithKey = target ? hadithKey(target) : null;
+				}
+			}
 		} catch {
 			if (token === loadToken) errorMessage = copy.error();
 		} finally {
 			if (token === loadToken) isLoading = false;
 		}
+	}
+
+	/**
+	 * Charge un lien sunnah.com/API ou applique la saisie comme filtre de recherche.
+	 * @returns {Promise<void>}
+	 */
+	async function handleLinkSubmit(): Promise<void> {
+		const parsed = parseHadithLink(linkInput);
+		if (!parsed) {
+			search = linkInput.trim();
+			return;
+		}
+		if (!parsed.collection) {
+			errorMessage = copy.invalidLink();
+			return;
+		}
+		selectedCollection = parsed.collection;
+		await loadHadiths(parsed.collection, parsed.hadithNumber);
 	}
 
 	/**
@@ -141,6 +173,25 @@
 		</div>
 	</header>
 
+	<div class="flex items-center gap-2">
+		<input
+			class="min-w-0 flex-1 rounded-lg border border-color bg-bg-secondary px-3 py-2 text-sm"
+			type="text"
+			placeholder={copy.linkPlaceholder()}
+			bind:value={linkInput}
+			onkeydown={(event) => {
+				if (event.key === 'Enter') void handleLinkSubmit();
+			}}
+		/>
+		<button
+			class="rounded-md border border-color px-3 py-2 text-xs text-secondary"
+			type="button"
+			onclick={() => void handleLinkSubmit()}
+		>
+			{copy.load()}
+		</button>
+	</div>
+
 	<label class="text-xs text-secondary" for="hadith-picker-collection">{copy.collection()}</label>
 	<select
 		id="hadith-picker-collection"
@@ -185,5 +236,18 @@
 		</div>
 	{/if}
 
-	<p class="text-[10px] text-thirdly">{copy.source()}</p>
+	<div class="flex items-center justify-between gap-2 text-[10px] text-thirdly">
+		<p>{copy.source()}</p>
+		{#if selectedSunnahUrl}
+			<button
+				class="shrink-0 text-accent-primary"
+				type="button"
+				onclick={() => {
+					if (selectedSunnahUrl) void openUrl(selectedSunnahUrl);
+				}}
+			>
+				{copy.openOnSunnah()}
+			</button>
+		{/if}
+	</div>
 </section>

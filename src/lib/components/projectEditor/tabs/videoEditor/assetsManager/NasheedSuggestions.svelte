@@ -1,6 +1,9 @@
 <script lang="ts">
-	import { openUrl } from '@tauri-apps/plugin-opener';
+	import { invoke } from '@tauri-apps/api/core';
+	import { SourceType } from '$lib/classes';
 	import LL from '$lib/i18n/i18n-svelte';
+	import { globalState } from '$lib/runes/main.svelte';
+	import { ProjectService } from '$lib/services/ProjectService';
 	import { get } from 'svelte/store';
 
 	type NasheedSuggestion = {
@@ -26,8 +29,41 @@
 		{ title: 'Qamarun Qamarun', artist: 'Mohamed Tarek', query: 'Qamarun Qamarun Ya Nabi Salam Alayka Mohamed Tarek' }
 	];
 
-	async function openSuggestion(suggestion: NasheedSuggestion) {
-		await openUrl(`https://www.youtube.com/results?search_query=${encodeURIComponent(suggestion.query)}`);
+	let downloadingQuery = $state<string | null>(null);
+	let downloadError = $state('');
+
+	/**
+	 * Télécharge la nasheed via yt-dlp puis l'ajoute aux assets du projet.
+	 * @param {NasheedSuggestion} suggestion Nasheed à récupérer.
+	 * @returns {Promise<void>}
+	 */
+	async function downloadSuggestion(suggestion: NasheedSuggestion): Promise<void> {
+		if (downloadingQuery !== null) return;
+		const project = globalState.currentProject;
+		if (!project) return;
+
+		downloadingQuery = suggestion.query;
+		downloadError = '';
+		try {
+			// ytsearch1 laisse yt-dlp résoudre la recherche sans ouvrir le navigateur.
+			const sourceUrl = `ytsearch1:${suggestion.query}`;
+			const downloadPath = await ProjectService.getAssetFolderForProject(project.detail.id);
+			const result = await invoke<string>('download_from_youtube', {
+				url: sourceUrl,
+				type: 'audio',
+				downloadPath,
+				downloadRequestId: globalThis.crypto?.randomUUID?.() ?? `nasheed-${Date.now()}`,
+				options: {}
+			});
+			project.content.addAsset(result, sourceUrl, SourceType.YouTube, {
+				youtubeDownloadType: 'audio'
+			});
+		} catch (error) {
+			const message = error instanceof Error ? error.message : String(error);
+			downloadError = `${get(LL).editor.downloadErrorPrefix()} ${message}`;
+		} finally {
+			downloadingQuery = null;
+		}
 	}
 </script>
 
@@ -49,12 +85,20 @@
 				<button
 					class="btn flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs"
 					type="button"
-					onclick={() => openSuggestion(suggestion)}
+					disabled={downloadingQuery !== null}
+					onclick={() => void downloadSuggestion(suggestion)}
 				>
-					<span class="material-icons text-sm">open_in_new</span>
-					{get(LL).common.download()}
+					<span class="material-icons text-sm">
+						{downloadingQuery === suggestion.query ? 'sync' : 'download'}
+					</span>
+					{downloadingQuery === suggestion.query
+						? get(LL).editor.downloadingMedia()
+						: get(LL).common.download()}
 				</button>
 			</div>
 		{/each}
 	</div>
+	{#if downloadError}
+		<p class="text-xs text-red-400">{downloadError}</p>
+	{/if}
 </section>

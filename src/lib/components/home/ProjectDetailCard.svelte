@@ -220,15 +220,6 @@
 							{prominentSurahId.toString().padStart(3, '0')}
 						</span>
 					{/if}
-					{#if projectDetail.reciter !== 'not set'}
-						<span
-							data-project-reciter
-							dir="auto"
-							class="absolute bottom-3 start-1/2 max-w-[70%] -translate-x-1/2 truncate text-center text-sm font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
-						>
-							{projectDetail.reciter}
-						</span>
-					{/if}
 					<span
 						class="absolute bottom-1.5 start-1.5 text-xs font-medium drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] bg-black/60 rounded-md px-1"
 					>
@@ -292,20 +283,6 @@
 						</ul>
 					{/if}
 				</div>
-			</div>
-			<div class="flex items-center gap-x-1 text-xs text-[var(--text-secondary)] -mb-1.5">
-				{$LL.home.reciterLabel()}
-				<EditableText
-					text={$LL.home.projectReciterPlaceholder()}
-					bind:value={projectDetail.reciter}
-					maxLength={ProjectDetail.RECITER_MAX_LENGTH}
-					placeholder={projectDetail.reciter}
-					textClasses="font-semibold"
-					action={async () => {
-						await ProjectService.saveDetail(projectDetail); // Sauvegarde le projet
-					}}
-					inputType="reciters"
-				/>
 			</div>
 			{#if globalState.settings!.persistentUiState.projectCardView === 'list'}
 				<ProjectTypeSelector {projectDetail} onBeforeOpen={() => (showStatusMenu = false)} />
